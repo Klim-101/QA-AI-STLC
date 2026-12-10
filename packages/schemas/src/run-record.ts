@@ -29,11 +29,11 @@ export const RunRecordSchema = z
     counts: z.record(RunResultStatusSchema, z.number().int().nonnegative()),
   })
   .refine((record) => new Date(record.finishedAt) >= new Date(record.startedAt), {
-    message: '"finishedAt" must not be earlier than "startedAt"',
+    error: '"finishedAt" must not be earlier than "startedAt"',
     path: ['finishedAt'],
   })
   .refine(
     (record) => record.resultIds.length === Object.values(record.counts).reduce((sum, n) => sum + n, 0),
-    { message: '"counts" must sum to the number of "resultIds"', path: ['counts'] },
+    { error: '"counts" must sum to the number of "resultIds"', path: ['counts'] },
   );
 export type RunRecord = z.infer<typeof RunRecordSchema>;

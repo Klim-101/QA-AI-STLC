@@ -79,7 +79,7 @@ export const DefectDraftSchema = z
       defect.category === 'security' ||
       (defect.securityRiskArea === undefined && defect.securityCodeReferences === undefined),
     {
-      message: 'security fields are only valid on a "security" category defect',
+      error: 'security fields are only valid on a "security" category defect',
       path: ['securityRiskArea'],
     },
   );

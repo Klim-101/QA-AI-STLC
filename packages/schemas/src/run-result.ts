@@ -45,19 +45,19 @@ export const RunResultSchema = z
   // Valid JSON is not a correct result: a result that finished before it started, or that claims
   // to have failed without saying what failed, is not a shape the engine ever produces.
   .refine((result) => new Date(result.finishedAt) >= new Date(result.startedAt), {
-    message: '"finishedAt" must not be earlier than "startedAt"',
+    error: '"finishedAt" must not be earlier than "startedAt"',
     path: ['finishedAt'],
   })
   .refine((result) => result.status !== 'failed' || result.failure !== undefined, {
-    message: '"failure" is required when status is "failed"',
+    error: '"failure" is required when status is "failed"',
     path: ['failure'],
   })
   .refine((result) => result.status !== 'partial' || (result.missingStepIds?.length ?? 0) > 0, {
-    message: '"missingStepIds" is required and non-empty when status is "partial"',
+    error: '"missingStepIds" is required and non-empty when status is "partial"',
     path: ['missingStepIds'],
   })
   .refine((result) => result.status === 'partial' || result.missingStepIds === undefined, {
-    message: '"missingStepIds" is only meaningful when status is "partial"',
+    error: '"missingStepIds" is only meaningful when status is "partial"',
     path: ['missingStepIds'],
   });
 export type RunResult = z.infer<typeof RunResultSchema>;

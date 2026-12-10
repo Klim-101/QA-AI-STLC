@@ -1,7 +1,7 @@
 // Copyright The QA-AI-STLC Authors
 // SPDX-License-Identifier: Apache-2.0
 
-import spawn from 'cross-spawn';
+import { spawn } from 'cross-spawn';
 
 export interface ProcessResult {
   readonly exitCode: number;
@@ -39,12 +39,6 @@ export const nodeProcessRunner: ProcessRunner = {
       let stderr = '';
       let settled = false;
 
-      // `stdio` is never overridden above, so both streams are always real (never null); the
-      // guard exists only to satisfy ChildProcess's general-purpose type.
-      /* v8 ignore next 3 */
-      if (child.stdout === null || child.stderr === null) {
-        throw new Error('cross-spawn did not attach stdout/stderr streams');
-      }
       child.stdout.on('data', (chunk: Buffer) => {
         stdout += chunk.toString();
       });
