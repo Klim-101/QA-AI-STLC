@@ -54,7 +54,11 @@ export interface HttpClient {
 // pool) a new TLS connection for every reachability check.
 const insecureDispatcher = new Agent({ connect: { rejectUnauthorized: false } });
 
-function headersToRecord(headers: Headers): Record<string, string> {
+// Structural on purpose: the response is either Node's global `Response` or undici's own, and the
+// two `Headers` classes are distinct types, so naming `Headers` here fails type-aware linting.
+function headersToRecord(headers: {
+  forEach(callback: (value: string, key: string) => void): void;
+}): Record<string, string> {
   const record: Record<string, string> = {};
   headers.forEach((value, key) => {
     record[key] = value;
