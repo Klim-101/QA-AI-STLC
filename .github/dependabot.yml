@@ -4,7 +4,7 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     # Wait after an action release before opening a PR, so a compromised or quickly yanked
     # release is caught upstream before it reaches this repository.
     cooldown:
@@ -22,7 +22,7 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     cooldown:
       default-days: 10
     groups:
