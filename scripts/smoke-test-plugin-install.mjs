@@ -16,7 +16,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import spawn from 'cross-spawn';
+import { spawnSync } from 'cross-spawn';
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 const pluginSourceDir = join(repoRoot, 'adapters', 'claude-plugin');
@@ -34,7 +34,7 @@ function readJson(path) {
 // widely-used fix: it resolves `.cmd`/`.bat` shims through `cmd.exe` with each argument correctly
 // re-escaped, with no `shell: true` and no manual string concatenation.
 function runClaude(args, options = {}) {
-  const result = spawn.sync('claude', args, { encoding: 'utf8', ...options });
+  const result = spawnSync('claude', args, { encoding: 'utf8', ...options });
   if (result.error) {
     throw result.error;
   }

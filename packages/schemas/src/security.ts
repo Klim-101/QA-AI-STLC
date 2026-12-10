@@ -90,14 +90,14 @@ export const SecurityAuthorizationSchema = z
     createdAt: IsoDateTimeSchema,
   })
   .refine((authorization) => new Set(authorization.checks).size === authorization.checks.length, {
-    message: 'each check class may be listed once',
+    error: 'each check class may be listed once',
     path: ['checks'],
   })
   .refine(
     (authorization) =>
       new Set(authorization.identities.map((identity) => identity.name)).size ===
       authorization.identities.length,
-    { message: 'each identity may be listed once', path: ['identities'] },
+    { error: 'each identity may be listed once', path: ['identities'] },
   );
 export type SecurityAuthorization = z.infer<typeof SecurityAuthorizationSchema>;
 

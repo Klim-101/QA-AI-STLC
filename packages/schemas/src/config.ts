@@ -90,7 +90,7 @@ export const LocaleTagSchema = z.string().refine(
       return false;
     }
   },
-  { message: 'must be a BCP 47 language tag such as "en-US" or "es"' },
+  { error: 'must be a BCP 47 language tag such as "en-US" or "es"' },
 );
 
 export const EnvironmentConfigSchema = z.object({
@@ -171,11 +171,11 @@ export const IdentityConfigSchema = z
     selectors: LoginSelectorsSchema.optional(),
   })
   .refine((identity) => identity.auth !== 'storage-state' || identity.loginUrl !== undefined, {
-    message: '"loginUrl" is required when auth is "storage-state"',
+    error: '"loginUrl" is required when auth is "storage-state"',
     path: ['loginUrl'],
   })
   .refine((identity) => identity.auth !== 'storage-state' || identity.username !== undefined, {
-    message: '"username" is required when auth is "storage-state"',
+    error: '"username" is required when auth is "storage-state"',
     path: ['username'],
   });
 export type IdentityConfig = z.infer<typeof IdentityConfigSchema>;
@@ -393,14 +393,14 @@ export const ApiAuthProfileSchema = z.discriminatedUnion('type', [
       (profile) =>
         (profile.in === 'header' ? HeaderNameSchema : QueryParameterNameSchema).safeParse(profile.name)
           .success,
-      { message: '"name" is not a valid name for where the key is sent', path: ['name'] },
+      { error: '"name" is not a valid name for where the key is sent', path: ['name'] },
     ),
   z.object({
     type: z.literal('custom-headers'),
     headers: z
       .record(HeaderNameSchema, QaVariableNameSchema)
       .refine((headers) => Object.keys(headers).length > 0, {
-        message: 'must name at least one header',
+        error: 'must name at least one header',
       }),
   }),
   z.object({
@@ -445,7 +445,7 @@ export const ConfigSchema = z
   // without a contract source, or security code-assisted checks without `source.path`, would let
   // `qa doctor` pass while the pipeline has nothing to run against.
   .refine((config) => config.testing.api !== 'in-scope' || config.api !== undefined, {
-    message: '"api" is required when testing.api is "in-scope"',
+    error: '"api" is required when testing.api is "in-scope"',
     path: ['api'],
   })
   .superRefine((config, context) => {
