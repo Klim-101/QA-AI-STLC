@@ -1,5 +1,17 @@
 # @qa-ai-stlc/cli
 
+## 1.16.1
+
+### Patch Changes
+
+- @qa-ai-stlc/core@1.16.1
+  - @qa-ai-stlc/explorer@1.16.1
+  - @qa-ai-stlc/runner-a11y@1.16.1
+  - @qa-ai-stlc/runner-api@1.16.1
+  - @qa-ai-stlc/runner-playwright@1.16.1
+  - @qa-ai-stlc/runner-security@1.16.1
+  - @qa-ai-stlc/schemas@1.16.1
+
 ## 1.16.0
 
 ### Minor Changes
