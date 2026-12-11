@@ -99,9 +99,15 @@ Runs only when step 1 found no `.qa/`. The operator never needs a terminal.
 4. Call `qa.init` again with the literal answers and `confirmedRoot` set to `projectRoot`.
 5. Offer to add an environment (`qa.config_add`, `kind: environment`: name, base URL, allowlist) and
    an identity (`kind: identity`). For an identity ask only for the `QA_*` variable **name** and tell
-   the operator to set its value in their own shell; never ask for, accept or repeat a password or
-   token.
+   the operator to set its value in their own shell, and give them the host's note from
+   [Passing an identity's variable to the engine](#passing-an-identitys-variable-to-the-engine);
+   never ask for, accept or repeat a password or token.
 6. Continue with step 2 of the sequence (`qa.doctor`).
+
+## Passing an identity's variable to the engine
+
+The engine inherits the environment of the session, so the variable only has to be set in the shell
+that started Claude Code. Never persist the value (a user-level environment, a profile file).
 
 ## What this skill does not do
 
