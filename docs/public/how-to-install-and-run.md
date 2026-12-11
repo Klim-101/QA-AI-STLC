@@ -6,6 +6,7 @@ three ways to use the framework and a way to try it without any application of y
 | You want to...                                       | Use                                                          |
 | ---------------------------------------------------- | ------------------------------------------------------------ |
 | Work with an agent (skills drive the engine for you) | [Claude Code plugin](#option-a-claude-code-plugin)           |
+| Work with an agent in Codex                          | [Codex plugin](#codex-plugin)                                |
 | Run the engine from a shell or CI, with no agent     | [CLI](#option-b-the-cli-for-a-shell-or-ci)                   |
 | Use the engine from another MCP-capable agent host   | [Local MCP server](#option-c-the-local-mcp-server)           |
 | Try it first, or work on the framework itself        | [Demo app and building from source](#try-it-on-the-demo-app) |
@@ -24,7 +25,7 @@ environment.
 - **A running application you are allowed to test.** Use a non-production environment. Safe mode is
   on by default (no form submission, no non-`GET` requests), but you stay responsible for the
   data and systems you point it at.
-- **Claude Code**, only for Option A. Codex support is planned and not available yet.
+- **Claude Code** for Option A, or **Codex** for the [Codex plugin](#codex-plugin).
 
 Windows, macOS and Linux are supported. The shell snippets below use `sh` syntax; on PowerShell,
 replace a trailing `\` with a backtick and set variables with `$env:NAME = 'value'`.
@@ -94,6 +95,29 @@ In the list, `qa-ai-stlc` shows the new version and its `mcpServers` entry launc
 `npx -y @qa-ai-stlc/mcp-server@<same version>`. If the version is stale, run
 `claude plugin marketplace remove qa-ai-stlc` and add and install it again as above. If you also use
 the CLI in the project, keep it on the same version (see [Versions must match](#versions-must-match)).
+
+## Codex plugin
+
+This repository is also a Codex marketplace. The plugin brings the same thirteen skills; unlike the
+Claude Code plugin it does not start the engine, so you register the MCP server once yourself.
+
+```sh
+codex plugin marketplace add Klim-101/QA-AI-STLC
+codex plugin add qa-ai-stlc@qa-ai-stlc
+codex mcp add qa-ai-stlc --env QA_EXPECTED_ENGINE_VERSION=<version> -- npx -y @qa-ai-stlc/mcp-server@<version>
+```
+
+Use the plugin's own version for `<version>` (`codex plugin list` shows it); the exact line is also in
+the plugin's README. Codex starts the server in the directory of your session, so open Codex in the
+project you want to test. To act on another directory, set `QA_PROJECT_ROOT` to its absolute path.
+
+Codex does not pass its own environment to the server: list the name of each identity variable in
+`env_vars` of the server's `[mcp_servers.qa-ai-stlc]` table in `config.toml`, set the value in your own
+shell and start Codex from that shell. Then say "set up QA-AI-STLC for this repo", as in Option A.
+
+To update, run `codex plugin marketplace upgrade qa-ai-stlc`, then `codex plugin add` again, and
+re-register the server at the new version. Install through the Codex CLI is verified on Windows; the
+Codex desktop app is not verified yet.
 
 ## Option B: the CLI, for a shell or CI
 

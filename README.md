@@ -9,8 +9,8 @@ Open-source, model-agnostic QA framework that runs inside the agent host you alr
 It carries a feature through functional testing, from requirement to proven results, specs for CI, a report and defect drafts.
 
 > **Status: alpha.** The engine packages are published to npm and covered by tests on Windows, macOS
-> and Linux, and the Claude Code plugin installs from this repository. Progress per phase is in the
-> [roadmap](docs/public/ROADMAP.md); Codex support is planned. This README describes `main`: fixes
+> and Linux, and the Claude Code and Codex plugins install from this repository. Progress per phase is in the
+> [roadmap](docs/public/ROADMAP.md). This README describes `main`: fixes
 > merged since the last release are listed under `.changeset/` and reach npm with the next one. To
 > try `main` itself, build from source (`npm ci && npm run build`).
 
@@ -89,7 +89,10 @@ claude plugin marketplace add Klim-101/QA-AI-STLC
 claude plugin install qa-ai-stlc@qa-ai-stlc
 ```
 
-then ask: "set up QA-AI-STLC for this repo". The `qa-start` skill asks which kinds of testing are in
+In Codex, add the marketplace and the plugin, register the engine and follow
+[the Codex steps in the install guide](docs/public/how-to-install-and-run.md#codex-plugin).
+
+Then ask: "set up QA-AI-STLC for this repo". The `qa-start` skill asks which kinds of testing are in
 scope, writes `.qa/config.yaml` through the engine, offers to add an environment and an identity (you
 name a `QA_*` variable and set its value yourself) and checks the setup with `qa.doctor`.
 
@@ -147,7 +150,7 @@ after approval reopens the gate and a case whose requirement disappeared is repo
 | Host                          | Status                                                                                                                |
 | ----------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | Claude Code (CLI and desktop) | Installable from this repository as a public marketplace, or from a local marketplace (verified on Windows and macOS) |
-| Codex (CLI and desktop)       | Planned                                                                                                               |
+| Codex (CLI and desktop)       | Installable from this repository as a marketplace; install verified on the Codex CLI on Windows, desktop not yet      |
 | Other MCP-capable hosts       | Engine usable through the local MCP server                                                                            |
 
 ## Responsibility boundary
