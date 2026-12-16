@@ -1,5 +1,18 @@
 # @qa-ai-stlc/mcp-server
 
+## 1.16.1
+
+### Patch Changes
+
+- a433193: In a Codex run, `qa-start` tells the operator to add an identity's `QA_*` variable name to `env_vars` of the engine's `config.toml` table and restart Codex from the shell that holds the value, never to persist it. The Codex plugin README shows the `env_vars` line.
+- @qa-ai-stlc/core@1.16.1
+  - @qa-ai-stlc/explorer@1.16.1
+  - @qa-ai-stlc/runner-a11y@1.16.1
+  - @qa-ai-stlc/runner-api@1.16.1
+  - @qa-ai-stlc/runner-playwright@1.16.1
+  - @qa-ai-stlc/runner-security@1.16.1
+  - @qa-ai-stlc/schemas@1.16.1
+
 ## 1.16.0
 
 ### Minor Changes

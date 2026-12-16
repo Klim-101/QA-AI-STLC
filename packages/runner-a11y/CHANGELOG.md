@@ -1,5 +1,12 @@
 # @qa-ai-stlc/runner-a11y
 
+## 1.16.1
+
+### Patch Changes
+
+- @qa-ai-stlc/core@1.16.1
+  - @qa-ai-stlc/runner-playwright@1.16.1
+
 ## 1.16.0
 
 ### Patch Changes
